@@ -1,0 +1,42 @@
+<div class="col-lg-12">
+<div class= "card rounded-0 mt-5 mb-5">
+  <div class="card-body">
+    <h2 class = "text-center">Employee details</h2>
+    <div class="row">
+      <div class="col-lg-6">
+        <h3 >Personal information</h3>
+        <p class="lead"><strong>First Name: <%=@employees.first_name%></strong></p>
+        <p class="lead"><strong>Middle Name:</strong> <%= @employees.middle_name.present? ? @employees.middle_name : "NA"%></p>
+        <p class="lead"><strong>Last Name: <%=@employees.last_name%></strong></p>
+        <p class="lead"><strong>Email: <%=@employees.email%></strong></p>
+        </div>
+         <div class="col-lg-6">
+        <h3 >Address information</h3>
+        <p class="lead"><strong>Address line 1: <%=@employees.address_line_1%></strong></p>
+        <p class="lead"><strong>Address line 2: </strong><%=@employees.address_line_2.present? ? @employees.address_line_2 : "NA"%></p>
+         <p class="lead"><strong>City: <%=@employees.city%></strong></p>
+         <p class="lead"><strong>State: <%=@employees.state%></strong></p>
+         <p class="lead"><strong>Country: <%=@employees.country%></strong></p>
+         <p class="lead"><strong>Pincode: <%=@employees.pincode%></strong></p>
+      </div>
+    </div>
+    <div class="row mt-5">
+    <h3 class="text-center">Employee Documents</h3>
+    <% @employees.documents.each do |document|%>
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="row">
+          <% if document.image.attached? %>
+           <div class="col-lg-4"> <%= image_tag document.image%></div><% end %>
+            <div class="col-lg-4"><p class="lead"><%= document.name%></p></div>
+             <div class="col-lg-4"><p class="lead"><%= document.doc_type%></p></div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+    </div>
+    <%=link_to "Back to Employees", employees_path,class: "btn btn-outline-primary btn-lg rounded-0"%>
+    <%=link_to "Edit employee",edit_employee_path(@employees),class: "btn btn-primary btn-lg rounded-0"%>
+  </div>
+  </div>
+  </div>
